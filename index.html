@@ -1,0 +1,547 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Hetvi &amp; Harshil&#39;s Wedding (Copy)</title>
+<style>
+/* Layout: one tall column of 9:16 printed cards on a rose-gold ground; every text size is in cqw so each card scales as a unit. */
+:root{
+  --ground:#dcb3a0;
+  --paper:#f6d9cd;
+  --paper2:#fdeee6;
+  --pill:#f9e0d2;
+  --ink:#4b2a2a;
+  --gold:#9a6a2a;
+  --display:'Cinzel Decorative','Trajan Pro',Georgia,serif;
+  --body:'Cormorant Garamond','Palatino Linotype',Georgia,serif;
+  --deva:'Noto Serif Devanagari','Kohinoor Devanagari',serif;
+  --guj:'Noto Serif Gujarati','Shruti',serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--ground)}
+body{
+  background:var(--ground);color:var(--ink);font-family:var(--body);
+  padding-block:20px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-tap-highlight-color:transparent;
+}
+.col{max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.card{
+  position:relative;container-type:inline-size;width:100%;aspect-ratio:9/16;
+  background-color:var(--paper);background-size:100% 100%;background-repeat:no-repeat;
+  border-radius:12px;overflow:hidden;
+  box-shadow:0 10px 28px rgba(110,60,40,.28),0 0 0 1px rgba(154,106,42,.3);
+}
+.abs{position:absolute;left:0;right:0;text-align:center}
+.eyebrow{font-size:2.6cqw;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.title{font-family:var(--display);font-size:7.6cqw;line-height:1.15;color:var(--ink);margin:0;font-weight:400}
+.italic{font-style:italic;font-size:3.5cqw;line-height:1.45;margin:0}
+.name{font-family:var(--display);font-weight:400;color:var(--ink);margin:0;line-height:1.1}
+
+/* 1 Ganesh */
+.c-ganesh{background-image:url(assets/c0.webp)}
+.mantra{top:7.2%;font-family:var(--guj);font-size:3.9cqw;line-height:1.75;color:#6b2f2a;font-weight:500;padding:0 14%}
+.om{top:56.4%;font-family:var(--deva);font-size:4.8cqw;font-weight:500;color:#6b2f2a}
+.shloka{top:61%;font-family:var(--deva);font-size:3.1cqw;line-height:1.55;color:#6b2f2a;padding:0 10%;font-weight:500}
+.w{display:inline-block;opacity:1}
+.js .w{opacity:0;transition:opacity .9s ease}
+.js .on .w{opacity:1}
+
+/* 2 Scroll */
+.c-scroll{background-image:url(assets/c1.webp)}
+.scroll{position:absolute;left:12%;right:12%;top:27%;cursor:pointer;outline-offset:6px;display:flex;flex-direction:column;align-items:stretch}
+.rod{height:5.4cqw;border-radius:2.7cqw;position:relative;z-index:2;
+  background:linear-gradient(#eed9a2,#b8873a 40%,#7a4e18 85%,#5f3a10);
+  box-shadow:0 1.2cqw 2cqw rgba(60,40,10,.35)}
+.rod::before,.rod::after{content:"";position:absolute;top:-.6cqw;bottom:-.6cqw;width:3.6cqw;border-radius:1.8cqw;background:linear-gradient(#e6c982,#8b5c1e 60%,#5a360d)}
+.rod::before{left:-1.8cqw}.rod::after{right:-1.8cqw}
+.paper{background:var(--paper2);margin:0 2.4cqw;border-left:1px solid rgba(154,106,42,.28);border-right:1px solid rgba(154,106,42,.28);box-shadow:inset 0 0 3cqw rgba(154,106,42,.12);text-align:center;padding:0 3cqw}
+.mono{display:block;font-family:var(--display);font-size:15cqw;line-height:1;color:var(--ink);padding:4cqw 0 3.6cqw;letter-spacing:-.04em;position:relative}
+.mono i{font-style:normal;margin-left:-3.2cqw}
+.mono::after{content:"";position:absolute;width:1.5cqw;height:1.5cqw;border-radius:50%;background:var(--gold);top:3.6cqw;left:calc(50% + 7cqw)}
+.more{display:grid;grid-template-rows:1fr;transition:grid-template-rows .9s cubic-bezier(.3,.7,.2,1)}
+.more>div{overflow:hidden;min-height:0}
+.js .scroll:not(.open) .more{grid-template-rows:0fr}
+.sub{font-size:2.3cqw;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin:1cqw 0 3cqw}
+.who{font-size:7.2cqw}
+.and{font-family:var(--display);font-size:2.2cqw;letter-spacing:.3em;color:var(--gold);margin:1.6cqw 0}
+.datebtn{display:inline-flex;align-items:center;gap:1.8cqw;margin-top:5cqw;padding:1.8cqw 3.6cqw;border-radius:99px;border:1px solid rgba(154,106,42,.6);background:var(--pill);color:var(--ink);text-decoration:none;font-size:3.5cqw;font-weight:500}
+.datebtn svg{width:3.6cqw;height:3.6cqw}
+.datebtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tiny{font-size:2.3cqw;font-style:italic;color:var(--gold);margin:1.6cqw 0 3cqw}
+.where{font-size:3cqw;line-height:1.4;margin:0 0 4.5cqw}
+.hint{position:absolute;left:0;right:0;text-align:center;font-style:italic;font-size:3.2cqw;color:var(--gold);transition:opacity .4s}
+.scroll.open + .hint{opacity:0}
+.hint::before{content:"";display:block;width:1.4cqw;height:1.4cqw;border-radius:50%;background:var(--gold);margin:0 auto 2cqw;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.8);opacity:.5}}
+
+/* petals */
+.petals{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.petal{position:absolute;top:-8vh;will-change:transform,opacity;border-radius:80% 0 80% 0;animation:fall linear forwards}
+@keyframes fall{
+  0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}
+  8%{opacity:1}
+  50%{transform:translate3d(var(--sway),60vh,0) rotate(var(--r1))}
+  90%{opacity:1}
+  100%{transform:translate3d(calc(var(--sway) * -.6),112vh,0) rotate(var(--r2));opacity:0}
+}
+
+/* 3 Blessings */
+.c-bless{background-image:url(assets/c3.webp)}
+.bless{top:38.6%}
+.bless .name{font-size:5.4cqw;margin-top:3.2cqw;line-height:1.3;padding:0 8%}
+.bless .amp{font-family:var(--display);font-size:2.2cqw;letter-spacing:.3em;color:var(--gold);margin:2cqw 0 0}
+
+/* 4 Families */
+.c-fam{background-image:url(assets/c4.webp)}
+.fam{top:30%;padding:0 9%}
+.fam .italic{font-size:3.2cqw}
+.fam .name{font-size:5.4cqw;margin:2.2cqw 0}
+.fam .with{font-size:2.2cqw;letter-spacing:.3em;color:var(--gold);font-family:var(--display)}
+.fam .son{margin-top:1.2cqw;font-size:3cqw}
+.fam .date{margin-top:4.2cqw;font-size:3.3cqw;font-style:italic;color:var(--gold)}
+
+/* 5 Celebrations */
+.cel-head{text-align:center;margin-bottom:-6px}
+.cel-head .title{font-size:7cqw}
+.celw{position:relative}
+.row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 0 4px;outline:none;min-width:0}
+.row::-webkit-scrollbar{display:none}
+.slide{flex:0 0 78%;scroll-snap-align:center;min-width:0}
+.slide .card{cursor:pointer}
+.nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
+.nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(154,106,42,.6);background:var(--pill);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;font-family:var(--body)}
+.nav button:focus-visible,.row:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.pips{display:flex;gap:8px}
+.pips i{width:8px;height:8px;border-radius:50%;background:rgba(154,106,42,.35);transition:all .3s}
+.pips i.on{background:var(--gold);width:22px;border-radius:4px}
+.tapnote{text-align:center;font-style:italic;font-size:15px;color:#7a4a2a;margin-top:6px}
+.ft{position:absolute;transform:translateX(-50%);text-align:center}
+.ft .fd{font-family:var(--display);font-size:8.2cqw;color:var(--gold);line-height:1}
+.ft .fm{font-size:2.2cqw;letter-spacing:.26em;color:var(--gold);margin:1.2cqw 0 3cqw;text-transform:uppercase}
+.ft .fi{font-style:italic;font-size:3.3cqw;line-height:1.4;margin:0 0 3.4cqw}
+.ft .fname{font-family:var(--display);font-size:var(--nf,8cqw);line-height:1.1;margin:0 0 3.6cqw;color:var(--ink);font-weight:400}
+.ft .fname.nw{white-space:nowrap}
+.ft .ftm{font-size:3cqw;line-height:1.5;margin:0}
+.ft .ftm span{color:var(--gold)}
+.ft .floc{font-size:3cqw;line-height:1.5;margin:2.6cqw 0 0}
+.c-poojan{background-image:url(assets/c7.webp)}
+.c-sangeet{background-image:url(assets/c6.webp)}
+.c-vivah{background-image:url(assets/c8.webp)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(48,24,18,.86);display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px))}
+.modal .card{width:min(92vw,calc(86svh * 9 / 16));cursor:default}
+.modal .x{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;border:0;background:var(--pill);color:var(--ink);font-size:24px;cursor:pointer}
+.modal .x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* 6 Wishes + 7 Photos */
+.c-wish{background-image:url(assets/c9.webp)}
+.c-photo{background-image:url(assets/c10.webp)}
+.form{position:absolute;left:9%;right:9%;top:23.5%;display:flex;flex-direction:column;gap:2.6cqw}
+.form .head{text-align:center;margin-bottom:2cqw}
+.form .head .title{margin-top:1.4cqw}
+.field{width:100%;font-family:var(--body);font-size:4cqw;color:var(--ink);background:#fdf1ea;border:1px solid rgba(154,106,42,.55);border-radius:2.4cqw;padding:2.8cqw 3.4cqw;min-width:0}
+.field::placeholder{color:rgba(75,42,42,.5);font-style:italic}
+.field:focus{outline:2px solid var(--gold);outline-offset:1px}
+textarea.field{min-height:24cqw;resize:none}
+.btns{display:flex;gap:2.4cqw;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:2cqw;padding:2.6cqw 5cqw;border-radius:99px;border:1px solid var(--gold);background:linear-gradient(#fbe9de,#f2d2c0);color:var(--ink);font-family:var(--body);font-size:3.9cqw;font-weight:500;text-decoration:none;cursor:pointer}
+.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn svg{width:4cqw;height:4cqw;flex:none}
+.note{font-size:3.1cqw;font-style:italic;text-align:center;margin:0;color:#7a4a2a}
+.drop{display:flex;flex-direction:column;align-items:center;gap:1.4cqw;padding:6cqw 4cqw;border:1.5px dashed rgba(154,106,42,.75);border-radius:3cqw;background:#fbe9df;cursor:pointer;text-align:center;font-size:3.8cqw}
+.drop:focus-within,.drop:hover{background:#f8dccd}
+.drop small{font-size:2.8cqw;font-style:italic;color:var(--gold)}
+.drop svg{width:5.4cqw;height:5.4cqw;color:var(--gold)}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.bar{height:1.6cqw;border-radius:1cqw;background:rgba(154,106,42,.22);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d3a95a,#9a6a2a);transition:width .3s}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8cqw;max-height:32cqw;overflow-y:auto}
+.th{position:relative;aspect-ratio:1;border-radius:1.6cqw;overflow:hidden;background:#ecd0c2}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th b{position:absolute;right:.8cqw;bottom:.8cqw;width:4.4cqw;height:4.4cqw;border-radius:50%;background:#4d7a3f;color:#fff;font-size:3cqw;display:none;align-items:center;justify-content:center;font-weight:400}
+.th.ok b{display:flex}
+
+/* 8 RSVP */
+.c-rsvp{background-image:url(assets/c11.webp)}
+.rsvp{left:19%;right:4%;top:37%}
+.rsvp .italic{font-size:3.4cqw;margin:0 0 2.4cqw}
+.rsvp .title{font-size:12cqw;margin:5cqw 0 4cqw}
+.rsvp .ph{font-size:3.1cqw;line-height:1.75;margin:0}
+
+/* 9 Venues */
+.c-venue{background-image:url(assets/c12.webp)}
+.venue{top:21%;padding:0 9% 0 7%}
+.venue-eb{margin:0 0 4.6cqw}
+.vb{margin:0 0 3.4cqw}
+.vb .lab{font-size:2.3cqw;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.vb .vn{font-size:3.7cqw;font-weight:500;line-height:1.3;margin:.8cqw 0 2cqw}
+.btn.sm{font-size:3.2cqw;padding:1.5cqw 3.6cqw;gap:1.4cqw}
+.btn.sm svg{width:3.4cqw;height:3.4cqw}
+
+.end{text-align:center;font-size:15px;color:#6e4020;font-style:italic;padding:4px 0 0}
+@media (prefers-reduced-motion:reduce){
+  .js .w{transition:none}.more{transition:none}.hint::before{animation:none}
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+Devanagari:wght@500&family=Noto+Serif+Gujarati:wght@500&display=swap">
+
+<main class="col">
+
+  <!-- 1 Ganesh -->
+  <section class="card c-ganesh" aria-label="Shri Ganesh">
+    <div class="abs mantra" id="mantra"></div>
+    <div class="abs om" id="om">ॐ श्री गणेशाय नमः</div>
+    <div class="abs shloka" id="shloka"></div>
+  </section>
+
+  <!-- 2 Scroll -->
+  <section class="card c-scroll" aria-label="Wedding invitation">
+    <div class="scroll" id="scroll" role="button" tabindex="0" aria-expanded="false" aria-label="Tap the scroll to open the invitation">
+      <div class="rod"></div>
+      <div class="paper">
+        <span class="mono" aria-hidden="true">H<i>H</i></span>
+        <div class="more"><div>
+          <div class="sub">Wedding Invitation</div>
+          <h2 class="name who">Harshil</h2>
+          <div class="and">AND</div>
+          <h2 class="name who">Hetvi</h2>
+          <a class="datebtn" id="datebtn" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+            22nd Feb 2027, Monday
+          </a>
+          <div class="tiny">Tap the date to add it to your calendar</div>
+          <div class="where">Earth Terrace, Jawahar Nagar,<br>Goregaon West, Mumbai</div>
+        </div></div>
+      </div>
+      <div class="rod"></div>
+    </div>
+    <div class="hint" id="hint" style="top:50.5%">Tap the scroll to open</div>
+  </section>
+
+  <!-- 3 Blessings -->
+  <section class="card c-bless" aria-label="With the blessings of">
+    <div class="abs bless">
+      <div class="italic">With the blessings of</div>
+      <h2 class="name">Shri Rameshchandra Shah</h2>
+      <div class="amp">AND</div>
+      <h2 class="name" style="margin-top:2cqw">Smt. Saroj Rameshchandra Shah</h2>
+    </div>
+  </section>
+
+  <!-- 4 Families -->
+  <section class="card c-fam" aria-label="The families">
+    <div class="abs fam">
+      <p class="italic">Shri Nilesh Rameshchandra Shah and Smt. Bhavya Nilesh Shah request your gracious presence at the wedding of their daughter</p>
+      <h2 class="name">Hetvi Nilesh Shah</h2>
+      <div class="with">WITH</div>
+      <h2 class="name">Harshil Kautik Shah</h2>
+      <p class="italic son">S/o Shri Kautik Balachandran Shah<br>and Smt. Hemanti Kautik Shah</p>
+      <div class="date">Wedding on Monday, 22nd February 2027</div>
+    </div>
+  </section>
+
+  <!-- 5 Celebrations -->
+  <section aria-label="The celebrations">
+    <div class="cel-head">
+      <div class="eyebrow">Join us for</div>
+      <h2 class="title">The Celebrations</h2>
+    </div>
+    <div class="celw">
+      <div class="row" id="row" tabindex="0" aria-label="Celebrations. Swipe sideways."></div>
+      <div class="nav">
+        <button type="button" id="prev" aria-label="Previous function">&#8249;</button>
+        <div class="pips" id="pips"></div>
+        <button type="button" id="next" aria-label="Next function">&#8250;</button>
+      </div>
+      <div class="tapnote">Swipe sideways · tap a card to open it</div>
+    </div>
+  </section>
+
+  <!-- 6 Wishes -->
+  <section class="card c-wish" aria-label="Send your wishes">
+    <form class="form" id="wishForm" autocomplete="off">
+      <div class="head">
+        <div class="eyebrow">For Hetvi &amp; Harshil</div>
+        <h2 class="title">Send your wishes</h2>
+      </div>
+      <input class="field" id="wname" type="text" placeholder="Your name" aria-label="Your name" maxlength="60">
+      <textarea class="field" id="wmsg" placeholder="Write a message for the couple" aria-label="Message for the couple" maxlength="500"></textarea>
+      <div class="btns">
+        <a class="btn wsend" data-to="hetvi" href="#" target="_blank" rel="noopener" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>
+          Wish Hetvi
+        </a>
+        <a class="btn wsend" data-to="harshil" href="#" target="_blank" rel="noopener" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>
+          Wish Harshil
+        </a>
+      </div>
+      <p class="note">Opens WhatsApp with your message ready to send.</p>
+    </form>
+  </section>
+
+  <!-- 7 Photos -->
+  <section class="card c-photo" aria-label="Share your photos">
+    <div class="form">
+      <div class="head">
+        <div class="eyebrow">For Hetvi &amp; Harshil</div>
+        <h2 class="title">Share your photos</h2>
+        <p class="italic" style="margin:3cqw 0 0">Clicked a lovely moment of the couple?<br>Pick your photos and send them across.</p>
+      </div>
+      <label class="drop" for="photoInput">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>
+        <span>Tap to add photos of the couple</span>
+        <small>from your phone's gallery</small>
+        <input class="vh" id="photoInput" type="file" accept="image/*" multiple>
+      </label>
+      <div class="bar" id="pbar" hidden><i id="pfill"></i></div>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="btns" id="pbtns" hidden>
+        <a class="btn psend" data-to="hetvi" href="#" target="_blank" rel="noopener">Send to Hetvi</a>
+        <a class="btn psend" data-to="harshil" href="#" target="_blank" rel="noopener">Send to Harshil</a>
+      </div>
+      <p class="note" id="pnote" hidden>Attach the photos you picked in the WhatsApp chat.</p>
+    </div>
+  </section>
+
+  <!-- 8 RSVP -->
+  <section class="card c-rsvp" aria-label="RSVP">
+    <div class="abs rsvp">
+      <p class="italic">Your gracious presence will make our celebration truly special</p>
+      <p class="italic">We look forward to celebrating this joyous occasion with you</p>
+      <h2 class="title">RSVP</h2>
+      <p class="ph">Shri Rameshchandra Shah: +91 93228 03843</p>
+      <p class="ph">Shri Nilesh Shah: +91 98200 58521</p>
+      <p class="ph">Smt. Bhavya Shah: +91 93212 17073</p>
+    </div>
+  </section>
+
+  <!-- 9 Venues -->
+  <section class="card c-venue" aria-label="The venues">
+    <div class="abs venue">
+      <div class="eyebrow venue-eb">The Venues</div>
+      <div class="vb">
+        <div class="lab">Poojan · 21st Feb</div>
+        <div class="vn">Shantinath AC Banquets &amp; Lawn,<br>Tirupati Nagar, Virar West</div>
+        <a class="btn sm" href="https://maps.app.goo.gl/iJ184kGJRFJU1bb49?g_st=aw" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.2A6 6 0 0 1 18 10.8C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>Open in Google Maps</a>
+      </div>
+      <div class="vb">
+        <div class="lab">Pooja, Mameru &amp; Sangeet · 21st Feb</div>
+        <div class="vn">Arya Samaj Marriage Hall,<br>Jawahar Nagar, Goregaon West</div>
+        <a class="btn sm" href="https://jsdl.in/RSL-OMM1796301491" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.2A6 6 0 0 1 18 10.8C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>Open in Google Maps</a>
+      </div>
+      <div class="vb">
+        <div class="lab">Wedding Day · 22nd Feb</div>
+        <div class="vn">Earth Terrace,<br>Jawahar Nagar, Goregaon West</div>
+        <a class="btn sm" href="https://share.google/Vh7aZUVDIVxvdNbII" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.2A6 6 0 0 1 18 10.8C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>Open in Google Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <p class="end">Hetvi &amp; Harshil · 22nd February 2027</p>
+</main>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Celebration card">
+  <button class="x" id="mx" type="button" aria-label="Close">&times;</button>
+  <div id="mslot"></div>
+</div>
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<script>
+document.documentElement.classList.add('js');
+
+/* Edit and republish. WhatsApp numbers are digits with country code. */
+var CONFIG = {
+  hetvi: '918169441735',
+  harshil: '918605787126',
+  calTitle: "Hetvi & Harshil's Wedding",
+  calStart: '20270222T111500',
+  calEnd: '20270222T170000',
+  calPlace: 'Earth Terrace, 5-1, Gajanan Colony Rd, Jawahar Nagar, Goregaon West, Mumbai, Maharashtra 400104'
+};
+
+var FUNCS = [
+  {key:'poojan', cx:30, top:20.5, w:50, nf:'8.2cqw', day:'21st', sub:'Feb 2027, Sunday',
+   desc:'Join us for the sacred Poojan that begins our wedding celebrations', name:'Poojan',
+   times:[['', '9:00 am onwards']],
+   loc:'at Shantinath AC Banquets &amp; Lawn,<br>Tirupati Nagar, Virar West'},
+  {key:'sangeet', cx:65, top:16.5, w:50, nf:'5.6cqw', day:'21st', sub:'Feb 2027, Sunday',
+   desc:'An afternoon and evening of Ganesh Pooja, Mameru, song, dance and joyful memories', name:'Ganesh Pooja,<br>Mameru &amp;<br>Sangeet',
+   times:[['', 'Ganesh Pooja starts at 3:00 pm'],['', 'followed by Mameru and Sangeet']],
+   loc:'at Arya Samaj Marriage Hall,<br>Jawahar Nagar, Goregaon West,<br>Mumbai'},
+  {key:'vivah', cx:66, top:17, w:56, nf:'5.6cqw', nw:true, day:'22nd', sub:'Feb 2027, Monday',
+   desc:'Join us as the varmala and hastmelap mark the beginning of a beautiful journey together', name:'Shubh Vivah',
+   times:[['Varmala','11:15 am'],['Hastmelap','12:15 pm'],['Vidai','4:00 pm']],
+   loc:'at Earth Terrace,<br>Jawahar Nagar, Goregaon West,<br>Mumbai'}
+];
+
+/* Words that fade in one by one */
+function fadeWords(box, lines, startDelay){
+  var n = 0;
+  lines.forEach(function(l, i){
+    if(i) box.appendChild(document.createElement('br'));
+    l.split(' ').forEach(function(wd, j, arr){
+      var s = document.createElement('span'); s.className = 'w'; s.textContent = wd;
+      s.style.transitionDelay = (startDelay + n * 0.4) + 's'; n++;
+      box.appendChild(s);
+      if(j < arr.length - 1) box.appendChild(document.createTextNode(' '));
+    });
+  });
+  var go = function(){ box.classList.add('on'); };
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ go(); io.disconnect(); } }); }, {threshold:.3});
+    io.observe(box);
+  } else go();
+}
+fadeWords(document.getElementById('mantra'),
+  ['|| વાસુપૂજ્ય સ્વામી નમઃ ||','|| ચિંતામણિ પાર્શ્વનાથાય નમઃ ||','|| આદિનાથાય નમઃ ||'], 0.3);
+fadeWords(document.getElementById('shloka'),
+  ['वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।','निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥'], 3.4);
+
+/* Scroll + petals + calendar */
+(function(){
+  var sc = document.getElementById('scroll');
+  var datebtn = document.getElementById('datebtn');
+  var enc = encodeURIComponent;
+  datebtn.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + enc(CONFIG.calTitle)
+    + '&dates=' + CONFIG.calStart + '/' + CONFIG.calEnd
+    + '&ctz=Asia/Kolkata'
+    + '&location=' + enc(CONFIG.calPlace)
+    + '&details=' + enc('Wedding of Hetvi & Harshil. Varmala 11:15 am, Hastmelap 12:15 pm, Vidai 4:00 pm.');
+  datebtn.addEventListener('click', function(e){ e.stopPropagation(); });
+
+  function petals(){
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var box = document.getElementById('petals'), cols = ['#d86a82','#c8506a','#e58a9c','#f3b6c2','#f7d0d8','#fbe3e8','#b8405a'];
+    for(var i = 0; i < 48; i++){
+      var p = document.createElement('span'); p.className = 'petal';
+      var w = 12 + Math.random() * 14, c = cols[(Math.random() * cols.length) | 0];
+      p.style.width = w + 'px'; p.style.height = (w * 1.3) + 'px';
+      p.style.left = (Math.random() * 100) + 'vw';
+      p.style.background = 'radial-gradient(ellipse at 30% 30%,' + c + ' 0%,' + c + ' 55%,rgba(255,255,255,.35) 100%)';
+      p.style.setProperty('--sway', ((Math.random() * 2 - 1) * 90) + 'px');
+      p.style.setProperty('--r1', ((Math.random() * 360) | 0) + 'deg');
+      p.style.setProperty('--r2', ((360 + Math.random() * 360) | 0) + 'deg');
+      p.style.animationDuration = (5 + Math.random() * 2) + 's';
+      p.style.animationDelay = (-Math.random() * 3.2) + 's';  /* some already on screen the moment the scroll is tapped */
+      box.appendChild(p);
+    }
+    setTimeout(function(){ box.innerHTML = ''; }, 7600);
+  }
+  function open(){
+    if(sc.classList.contains('open')) return;
+    sc.classList.add('open'); sc.setAttribute('aria-expanded', 'true');
+    sc.setAttribute('aria-label', 'Wedding invitation');
+    petals();
+  }
+  sc.addEventListener('click', open);
+  sc.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } });
+})();
+
+/* Celebrations */
+(function(){
+  var row = document.getElementById('row'), pips = document.getElementById('pips');
+  function cardHTML(f){
+    var t = f.times.map(function(x){ return '<p class="ftm">' + (x[0] ? '<span>' + x[0] + '</span> - ' : '') + x[1] + '</p>'; }).join('');
+    return '<div class="card c-' + f.key + '" style="--nf:' + f.nf + '">'
+      + '<div class="ft" style="left:' + f.cx + '%;top:' + f.top + '%;width:' + f.w + '%">'
+      + '<div class="fd">' + f.day + '</div><div class="fm">' + f.sub + '</div>'
+      + '<p class="fi">' + f.desc + '</p><h3 class="fname' + (f.nw ? ' nw' : '') + '">' + f.name + '</h3>' + t
+      + '<p class="floc">' + f.loc + '</p></div></div>';
+  }
+  FUNCS.forEach(function(f, i){
+    var s = document.createElement('div'); s.className = 'slide'; s.dataset.i = i;
+    s.innerHTML = cardHTML(f);
+    row.appendChild(s);
+    pips.appendChild(document.createElement('i'));
+  });
+  var slides = row.querySelectorAll('.slide'), pipEls = pips.children, cur = 0;
+  function mark(){
+    var best = 0, bd = 1e9, mid = row.scrollLeft + row.clientWidth / 2;
+    slides.forEach(function(s, i){ var d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid); if(d < bd){ bd = d; best = i; } });
+    cur = best;
+    for(var i = 0; i < pipEls.length; i++) pipEls[i].classList.toggle('on', i === best);
+  }
+  function go(i){
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    row.scrollTo({left: slides[i].offsetLeft - (row.clientWidth - slides[i].offsetWidth) / 2, behavior: 'smooth'});
+  }
+  row.addEventListener('scroll', function(){ window.requestAnimationFrame(mark); }, {passive:true});
+  document.getElementById('prev').addEventListener('click', function(){ go(cur - 1); });
+  document.getElementById('next').addEventListener('click', function(){ go(cur + 1); });
+  row.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight'){ e.preventDefault(); go(cur + 1); }
+    if(e.key === 'ArrowLeft'){ e.preventDefault(); go(cur - 1); }
+  });
+  mark();
+
+  var modal = document.getElementById('modal'), slot = document.getElementById('mslot'), last = null;
+  function closeM(){ modal.hidden = true; slot.innerHTML = ''; document.body.style.overflow = ''; if(last) last.focus(); }
+  row.addEventListener('click', function(e){
+    var c = e.target.closest('.card'); if(!c) return;
+    var i = +c.parentNode.dataset.i; last = row;
+    slot.innerHTML = cardHTML(FUNCS[i]); modal.hidden = false; document.body.style.overflow = 'hidden';
+    document.getElementById('mx').focus();
+  });
+  document.getElementById('mx').addEventListener('click', closeM);
+  modal.addEventListener('click', function(e){ if(!e.target.closest('.card')) closeM(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !modal.hidden) closeM(); });
+})();
+
+/* Wishes on WhatsApp */
+(function(){
+  var n = document.getElementById('wname'), m = document.getElementById('wmsg');
+  var links = document.querySelectorAll('.wsend');
+  function upd(){
+    var msg = m.value.trim(), nm = n.value.trim();
+    links.forEach(function(a){
+      var who = a.dataset.to === 'hetvi' ? 'Hetvi' : 'Harshil';
+      var text = 'Dear ' + who + ',\n' + msg + (nm ? '\n\n- ' + nm : '');
+      a.href = 'https://wa.me/' + CONFIG[a.dataset.to] + '?text=' + encodeURIComponent(text);
+      a.setAttribute('aria-disabled', msg ? 'false' : 'true');
+    });
+  }
+  n.addEventListener('input', upd); m.addEventListener('input', upd);
+  links.forEach(function(a){ a.addEventListener('click', function(e){ if(a.getAttribute('aria-disabled') === 'true') e.preventDefault(); }); });
+  document.getElementById('wishForm').addEventListener('submit', function(e){ e.preventDefault(); });
+  upd();
+})();
+
+/* Photos: pick, preview with progress and ticks, then hand off to WhatsApp */
+(function(){
+  var inp = document.getElementById('photoInput'), th = document.getElementById('thumbs'),
+      bar = document.getElementById('pbar'), fill = document.getElementById('pfill'),
+      btns = document.getElementById('pbtns'), note = document.getElementById('pnote');
+  inp.addEventListener('change', function(){
+    var files = Array.prototype.slice.call(inp.files || []).filter(function(f){ return /^image\//.test(f.type); });
+    th.innerHTML = ''; btns.hidden = true; note.hidden = true;
+    if(!files.length){ bar.hidden = true; return; }
+    bar.hidden = false; fill.style.width = '0';
+    var done = 0;
+    files.forEach(function(f){
+      var d = document.createElement('div'); d.className = 'th';
+      var im = new Image(); im.alt = '';
+      im.onload = im.onerror = function(){
+        d.classList.add('ok'); done++;
+        fill.style.width = (done / files.length * 100) + '%';
+        if(done === files.length){
+          btns.querySelectorAll('.psend').forEach(function(a){
+            a.href = 'https://wa.me/' + CONFIG[a.dataset.to] + '?text=' + encodeURIComponent('Photos for Hetvi & Harshil (' + files.length + ')');
+          });
+          btns.hidden = false; note.hidden = false;
+        }
+      };
+      im.src = URL.createObjectURL(f);
+      d.appendChild(im); var t = document.createElement('b'); t.textContent = '✓'; d.appendChild(t); th.appendChild(d);
+    });
+  });
+})();
+</script>
+
+</body></html>
