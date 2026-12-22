@@ -118,7 +118,7 @@ body {
 html[lang="gu"] body { line-height: 1.9; }
 
 /* Cinzel Decorative's kerning makes "H" and "E" overlap (e.g. "Abhishek"), so switch it off for headings */
-.title, .name, .display, .event__title, .jai, .cover__jai, .footer__jai, .mono { font-kerning: none; }
+.title, .name, .display, .event__title, .jai, .cover__jai, .mono { font-kerning: none; }
 
 h1, h2, h3, p { margin: 0; }
 svg { display: block; }
@@ -201,9 +201,16 @@ a { color: inherit; }
 .mono__h { font-size: 46px; text-shadow: 0 2px 6px rgba(201, 162, 75, .5); }
 .mono__amp { margin: 0 1px; font-size: 32px; color: var(--saffron-deep); transform: translateY(5px); }
 
+/* Plaque: a solid patch behind the two text lines so the curtain seam never runs through the letters */
+.cover__plaque {
+  display: flex; flex-direction: column; align-items: center; margin: 4px 0 22px; padding: 10px 26px 12px;
+  background: linear-gradient(180deg, #6A1826, #561220);
+  border: 1.5px solid rgba(240, 214, 138, .8); border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .3), inset 0 0 0 3px #561220, inset 0 0 0 4px rgba(240, 214, 138, .3);
+}
 .cover__jai { font-family: var(--f-head); font-size: 1.35rem; letter-spacing: .04em; color: var(--gold-light); text-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
 html[lang="gu"] .cover__jai { letter-spacing: 0; font-weight: 700; }
-.cover__kicker { margin: .35rem 0 1.5rem; font-size: .95rem; letter-spacing: .08em; color: #FBEFD0; }
+.cover__kicker { margin: .1rem 0 0; font-size: .95rem; letter-spacing: .08em; color: #FBEFD0; }
 html[lang="gu"] .cover__kicker { letter-spacing: 0; }
 
 .btn--open {
@@ -246,7 +253,7 @@ html[lang="gu"] .cover__kicker { letter-spacing: 0; }
 .corner--br { bottom: 8.5px; right: 8.5px; transform: scale(-1); }
 
 .screen__mandala { position: absolute; inset: 0; z-index: -1; display: grid; place-items: center; pointer-events: none; overflow: hidden; }
-.screen__mandala svg { width: min(130vw, 720px); height: auto; aspect-ratio: 1 / 1; color: var(--gold); opacity: .17; animation: spin 150s linear infinite; }
+.screen__mandala svg { width: min(130vw, 720px); height: auto; aspect-ratio: 1 / 1; color: var(--gold); opacity: .06; animation: spin 150s linear infinite; }  /* EDIT: opacity = how visible the background mandala is */
 
 /* Language switch: fade the content out, swap text, fade back in */
 html.is-swapping .card,
@@ -265,16 +272,23 @@ html[lang="gu"] .display { letter-spacing: 0; line-height: 1.55; }
 .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
 .divider::after { transform: scaleX(-1); }
 .divider svg { width: 58px; height: 35px; flex: none; }
+.divider--shankh svg { width: 32px; height: 44px; filter: drop-shadow(0 3px 5px rgba(123, 30, 43, .2)); }
 
 /* ---------- 7. HERO (screen 1) ---------- */
-.jai { font-family: var(--f-head); font-size: clamp(1.1rem, 4.6vw, 1.4rem); letter-spacing: .05em; color: var(--saffron-deep); }
+.jai { font-family: var(--f-head); font-size: clamp(1rem, 4.4vw, 1.3rem); font-weight: 700; letter-spacing: .04em; white-space: nowrap; color: var(--saffron-deep); }
 html[lang="gu"] .jai { letter-spacing: 0; font-weight: 700; }
 
-.emblems { display: flex; align-items: flex-end; justify-content: center; gap: clamp(14px, 6vw, 30px); margin: 18px 0 20px; }
-.emblem--swastik { width: 74px; height: 89px; color: var(--maroon); filter: drop-shadow(0 4px 10px rgba(232, 135, 30, .35)); animation: breathe 5s ease-in-out infinite; }
-.emblem--kalash { width: 56px; height: 75px; filter: drop-shadow(0 4px 6px rgba(123, 30, 43, .2)); }
+/* "|| Jai Jinendra ||" between two kalash (footer) and "|| Shree Adinathay Namah ||" between two shankh (hero) */
+.jai-row { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 16px); }
+.emblem--kalash { flex: none; width: 46px; height: 61px; filter: drop-shadow(0 4px 6px rgba(123, 30, 43, .2)); }
+.emblem--shankh { flex: none; width: 40px; height: 55px; filter: drop-shadow(0 4px 6px rgba(123, 30, 43, .22)); }
+.emblem--flip { transform: scaleX(-1); }
+.jai-row--hero { width: 100%; max-width: 360px; }
+.jai-row--hero .jai { flex: 1 1 auto; min-width: 0; white-space: normal; text-align: center; text-wrap: balance; line-height: 1.4; font-size: clamp(.9rem, 4.1vw, 1.15rem); }
+.hero { justify-content: flex-start; padding-top: 66px; padding-bottom: 84px; }
+.hero__main { display: flex; flex-direction: column; align-items: center; margin: auto 0; }
 
-.hero__blessing { font-size: .95rem; letter-spacing: .06em; color: var(--maroon); font-weight: 500; }
+.hero__blessing { font-size: 1.5rem; letter-spacing: .06em; color: var(--maroon); font-weight: 500; }
 html[lang="gu"] .hero__blessing { letter-spacing: 0; font-size: 1.05rem; }
 
 .title {
@@ -333,6 +347,7 @@ html[lang="gu"] .invite__closing { font-size: 1.18rem; }
 /* ---------- 10. EVENT CARDS (screen 4) ---------- */
 .events { display: grid; gap: 14px; width: 100%; margin: 0; padding: 0; list-style: none; text-align: left; }
 .events > li { display: flex; }
+.events > li:first-child { grid-column: 1 / -1; }   /* the Abhishek card spans the full width on larger screens */
 
 .event {
   display: flex; align-items: center; gap: 16px; flex: 1;
@@ -360,9 +375,9 @@ html[lang="gu"] .event__title { letter-spacing: 0; font-size: 1.15rem; }
 .event__line--time { font-weight: 600; color: var(--saffron-deep); }
 .event__txt .btn { margin-top: .6rem; }
 
-/* ---------- 11. RSVP (screen 5) ---------- */
-.rsvp__intro { max-width: 22em; margin: 0 auto 1.4rem; font-size: .98rem; }
-.contacts { display: grid; gap: 14px; width: 100%; margin: 0 auto; padding: 0; max-width: 380px; list-style: none; }
+/* ---------- 11. RSVP + FOOTER (screen 5) ---------- */
+.rsvp__intro { max-width: 22em; margin: 0 auto 1.1rem; font-size: .98rem; }
+.contacts { display: grid; gap: 12px; width: 100%; margin: 0 auto; padding: 0; max-width: 380px; list-style: none; }
 
 .contact {
   display: flex; align-items: center; gap: 16px; min-height: 76px; padding: 10px 18px; text-align: left; text-decoration: none;
@@ -378,11 +393,12 @@ html[lang="gu"] .event__title { letter-spacing: 0; font-size: 1.15rem; }
 .contact__name { font-weight: 600; color: var(--maroon); line-height: 1.4; }
 .contact__num { font-size: 1.05rem; letter-spacing: .04em; color: var(--ink); font-variant-numeric: tabular-nums; }
 
-/* ---------- 12. FOOTER (screen 6) ---------- */
+/* Footer, inside the RSVP screen */
+.rsvp__footer { display: flex; flex-direction: column; align-items: center; width: 100%; margin-top: 18px; }
+.rsvp__footer .divider { margin: 6px auto 10px; }
 .footer__love { font-size: 1.05rem; font-weight: 500; color: var(--maroon); text-wrap: balance; }
-.footer__jai { font-family: var(--f-head); font-size: 1.3rem; letter-spacing: .05em; color: var(--saffron-deep); }
-html[lang="gu"] .footer__jai { letter-spacing: 0; font-weight: 700; }
-.footer .emblems { margin: 22px 0 22px; }
+.jai-row--footer { margin-top: 16px; }
+.jai-row--footer .emblem--kalash { width: 44px; height: 59px; }
 
 /* ---------- 13. FLOATING EFFECTS, LANGUAGE TOGGLE, MUSIC BUTTON ---------- */
 .fx { position: fixed; inset: 0; z-index: 50; overflow: hidden; pointer-events: none; }
@@ -491,7 +507,8 @@ html:not(.js) .lang { display: none; }
 @media (max-height: 720px) {
   .screen { padding-top: 34px; padding-bottom: 34px; }
   .divider { margin: 10px auto 14px; }
-  .emblems { margin: 12px 0 14px; }
+  .hero { padding-top: 62px; padding-bottom: 76px; }
+  .jai-row--footer { margin-top: 12px; }
   .invite__body { font-size: .95rem; line-height: 1.75; }
   html[lang="gu"] .invite__body { font-size: 1rem; line-height: 1.85; }
   .invite__closing { margin-top: 1rem; font-size: 1.05rem; }
@@ -509,18 +526,29 @@ html:not(.js) .lang { display: none; }
 }
 @media (max-height: 600px) {
   .screen { padding-top: 28px; padding-bottom: 28px; }
+  .hero { padding-top: 58px; padding-bottom: 70px; }
   .invite__body { font-size: .9rem; line-height: 1.65; }
   html[lang="gu"] .invite__body { font-size: .95rem; line-height: 1.75; }
   .invite__closing { font-size: 1rem; margin-top: .7rem; }
   .eyebrow { display: none; }
   .events { gap: 8px; }
   .event { padding: 8px 12px; }
-  .contact { min-height: 64px; }
+  .contacts { gap: 8px; }
+  .contact { min-height: 58px; padding: 6px 14px; }
+  .contact__icon { width: 40px; height: 40px; }
+  .rsvp__intro { margin-bottom: .7rem; font-size: .9rem; line-height: 1.55; }
+  .rsvp__footer { margin-top: 10px; }
+  .rsvp__footer .divider { margin: 2px auto 6px; }
+  .divider--shankh svg { width: 26px; height: 36px; }
+  .jai-row--footer { margin-top: 10px; }
+  .jai-row--footer .emblem--kalash { width: 36px; height: 48px; }
 }
 
 /* Very small phones */
 @media (max-width: 359px) {
   .screen { padding-left: 24px; padding-right: 24px; }
+  .emblem--kalash { width: 36px; height: 48px; }
+  .jai { font-size: .92rem; }
   .event { gap: 12px; padding-left: 14px; padding-right: 14px; }
   .event__icon { width: 44px; height: 44px; }
 }
@@ -536,7 +564,6 @@ html:not(.js) .lang { display: none; }
   html:not(.force-motion) .cover__badge,
   html:not(.force-motion) .btn--open,
   html:not(.force-motion) .screen__mandala svg,
-  html:not(.force-motion) .emblem--swastik,
   html:not(.force-motion) .scroll-hint svg,
   html:not(.force-motion) .title,
   html:not(.force-motion) .sound[aria-pressed="true"]::after { animation: none; }
@@ -559,7 +586,7 @@ html:not(.js) .lang { display: none; }
      - The only other file is og-image.jpg, the picture WhatsApp shows in the link preview.
      ===================================================================== -->
 
-<!-- ===== SVG sprite: Swastik, Kalash, Lotus, Mandala, corner ornament and icons (drawn in code, no image files) ===== -->
+<!-- ===== SVG sprite: Kalash, Shankh, Lotus, Mandala, corner ornament and icons (drawn in code, no image files) ===== -->
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
@@ -568,22 +595,26 @@ html:not(.js) .lang { display: none; }
     <linearGradient id="g-lotus" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FBD9CB"/><stop offset=".55" stop-color="#F29A76"/><stop offset="1" stop-color="#E8871E"/>
     </linearGradient>
+    <linearGradient id="g-pearl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F7EACB"/><stop offset="1" stop-color="#E2C88E"/>
+    </linearGradient>
+    <linearGradient id="g-inner" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBC3AE"/><stop offset="1" stop-color="#E8871E"/>
+    </linearGradient>
     <path id="mandala-petal" d="M100 22C111 40 111 58 100 76C89 58 89 40 100 22Z"/>
     <path id="lotus-petal" d="M60 6C73 22 73 44 60 62C47 44 47 22 60 6Z"/>
     <path id="kalash-leaf" d="M45 56C36 46 36 30 45 14C54 30 54 46 45 56Z"/>
   </defs>
 
-  <!-- Jain Swastik: crescent + dot (Siddha Shila), three dots (Ratnatraya), swastik with four dots (four gatis) -->
-  <symbol id="swastik" viewBox="0 0 100 120">
-    <g fill="currentColor">
-      <circle cx="50" cy="17" r="3.6"/>
-      <path d="M30 21Q50 41 70 21Q50 30 30 21Z"/>
-      <circle cx="36" cy="42" r="3.4"/><circle cx="50" cy="42" r="3.4"/><circle cx="64" cy="42" r="3.4"/>
-      <g transform="translate(0 16)">
-        <circle cx="64" cy="56" r="3.5"/><circle cx="64" cy="84" r="3.5"/><circle cx="36" cy="84" r="3.5"/><circle cx="36" cy="56" r="3.5"/>
-      </g>
+  <!-- Shankh (conch): stepped spire, whorl seams and the pink opening -->
+  <symbol id="shankh" viewBox="0 0 80 110">
+    <path d="M40 3L46 15Q49 14 50 17L53 27Q56 26 57 30L61 40C74 50 74 72 63 86C58 92 52 98 47 107L41 107C36 96 24 90 17 78C9 62 14 46 24 39Q26 36 28 33L31 29Q32 25 35 22L36 17Q38 13 39 10Z" fill="url(#g-pearl)" stroke="#A98126" stroke-width="1.8" stroke-linejoin="round"/>
+    <g fill="none" stroke="#C9A24B" stroke-width="1.5" stroke-linecap="round">
+      <path d="M36 17Q42 22 49 17"/><path d="M31 29Q42 35 53 27"/><path d="M24 39Q42 50 61 40"/>
+      <path d="M14 56Q38 68 70 54"/><path d="M18 76Q40 88 66 76"/>
     </g>
-    <path transform="translate(0 16)" d="M50 70V42H72M50 70H78V92M50 70V98H28M50 70H22V48" fill="none" stroke="currentColor" stroke-width="8.5"/>
+    <path d="M56 50C66 62 64 82 48 102C50 84 55 68 51 53Z" fill="url(#g-inner)" stroke="#A98126" stroke-width="1.4" stroke-linejoin="round"/>
+    <circle cx="40" cy="4" r="2.2" fill="url(#g-gold)" stroke="#8A6410" stroke-width=".8"/>
   </symbol>
 
   <!-- Kalash: pot, mango leaves and coconut -->
@@ -655,7 +686,6 @@ html:not(.js) .lang { display: none; }
 
   <!-- 24x24 line icons -->
   <symbol id="i-abhishek" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.2" r="1.9"/><path d="M10 5.4C8.3 5.4 6.8 4.4 6.2 2.6M14 5.4c1.7 0 3.2-1 3.8-2.8M8.2 7.6h7.6M9.4 7.6V10M14.6 7.6V10M9.4 10C4.2 11.6 3.8 18.2 7.4 20.4h9.2c3.6-2.2 3.2-8.8-2-10.4M5 15.4h14"/></g></symbol>
-  <symbol id="i-lunch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="7.8" r="2.3"/><circle cx="8" cy="14.6" r="2.3"/><circle cx="16" cy="14.6" r="2.3"/></g></symbol>
   <symbol id="i-venue" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-6.6-5.8-6.6-11.3a6.6 6.6 0 0 1 13.2 0c0 5.5-6.6 11.3-6.6 11.3z"/><circle cx="12" cy="10.1" r="2.5"/></g></symbol>
   <symbol id="i-dress" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3 3.4 6.1l1.9 3.7L8 8.7V21h8V8.7l2.7 1.1 1.9-3.7L15.5 3c-.6 1.4-1.9 2.1-3.5 2.1S9.1 4.4 8.5 3z"/></g></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.4l1.7 4.2-2.2 1.4a11 11 0 0 0 5.5 5.5l1.4-2.2 4.2 1.7V18a2 2 0 0 1-2.1 2A14 14 0 0 1 3 6.1 2 2 0 0 1 5 4z"/></g></symbol>
@@ -677,8 +707,11 @@ html:not(.js) .lang { display: none; }
         <span class="mono" aria-hidden="true"><span class="mono__h">H</span><span class="mono__amp">&amp;</span><span class="mono__h">H</span></span>
       </div>
     </div>
-    <p class="cover__jai" data-i18n="jai">|| Jai Jinendra ||</p>
-    <p class="cover__kicker" data-i18n="cover.kicker">You are cordially invited</p>
+    <!-- Plaque hides the curtain seam behind the two text lines so nothing crosses the letters -->
+    <div class="cover__plaque">
+      <p class="cover__jai" data-i18n="jai">|| Jai Jinendra ||</p>
+      <p class="cover__kicker" data-i18n="cover.kicker">You are cordially invited</p>
+    </div>
     <button class="btn btn--open" id="open-btn" type="button" data-i18n="cover.open">Open Invitation</button>
   </div>
 </div>
@@ -693,17 +726,19 @@ html:not(.js) .lang { display: none; }
     <header class="screen hero" id="top">
       <div class="screen__mandala" aria-hidden="true"><svg><use href="#mandala"/></svg></div>
 
-      <p class="jai reveal" style="--d:.5s" data-i18n="jai">|| Jai Jinendra ||</p>
-
-      <div class="emblems reveal" style="--d:.7s" role="img" aria-label="Jain Swastik between two auspicious Kalash" data-i18n-attr="aria-label:hero.emblems">
-        <svg class="emblem emblem--kalash" aria-hidden="true"><use href="#kalash"/></svg>
-        <svg class="emblem emblem--swastik" aria-hidden="true"><use href="#swastik"/></svg>
-        <svg class="emblem emblem--kalash" aria-hidden="true"><use href="#kalash"/></svg>
+      <!-- Shree Adinathay Namah at the top, between two shankh (the right one is mirrored) -->
+      <div class="jai-row jai-row--hero reveal" style="--d:.5s">
+        <svg class="emblem emblem--shankh" aria-hidden="true"><use href="#shankh"/></svg>
+        <p class="jai" data-i18n="hero.namah">|| Shree Adinathay Namah ||</p>
+        <svg class="emblem emblem--shankh emblem--flip" aria-hidden="true"><use href="#shankh"/></svg>
       </div>
 
-      <p class="hero__blessing reveal" style="--d:.95s" data-i18n="hero.blessing">With the blessings of Arihant Prabhu</p>
-      <h1 class="title reveal" id="hero-title" tabindex="-1" style="--d:1.15s" data-i18n="hero.title">Shakrastav Abhishek</h1>
-      <p class="hero__sub reveal" style="--d:1.4s" data-i18n="hero.subtitle">on the auspicious occasion of the wedding of</p>
+      <div class="hero__main">
+        <p class="hero__blessing reveal" style="--d:.95s" data-i18n="hero.blessing">With the blessings of Arihant Prabhu</p>
+        <p class="hero__sub reveal" style="--d:1.4s" data-i18n="hero.subtitle">on the auspicious occasion of the wedding of</p>
+        <h1 class="title reveal" id="hero-title" tabindex="-1" style="--d:1.15s" data-i18n="hero.title">Shakrastav Abhishek</h1>
+        <p class="hero__sub reveal" style="--d:1.4s" data-i18n="hero.subtitle1">and seek divine blessings for our new journey together</p>
+      </div>
 
       <a class="scroll-hint reveal" style="--d:1.8s" href="#couple" aria-label="Scroll down" data-i18n-attr="aria-label:hero.scroll">
         <svg aria-hidden="true"><use href="#i-chevron"/></svg>
@@ -761,15 +796,6 @@ html:not(.js) .lang { display: none; }
             </div>
           </article>
         </li>
-        <li class="reveal" style="--d:.12s">
-          <article class="event">
-            <span class="event__icon" aria-hidden="true"><svg><use href="#i-lunch"/></svg></span>
-            <div class="event__txt">
-              <h3 class="event__title" data-i18n="events.lunch.title">Lunch</h3>
-              <p class="event__line event__line--time" data-i18n="events.lunch.time">1:00 PM</p>
-            </div>
-          </article>
-        </li>
         <li class="reveal" style="--d:.05s">
           <article class="event">
             <span class="event__icon" aria-hidden="true"><svg><use href="#i-venue"/></svg></span>
@@ -798,8 +824,9 @@ html:not(.js) .lang { display: none; }
       </ul>
     </section>
 
-    <!-- 5. RSVP / CONTACT -->
+    <!-- 5. RSVP / CONTACT + FOOTER (one screen) -->
     <section class="screen rsvp" aria-labelledby="rsvp-title">
+      <div class="screen__mandala" aria-hidden="true"><svg><use href="#mandala"/></svg></div>
       <h2 class="display display--sm reveal" id="rsvp-title" data-i18n="rsvp.title">RSVP / Contact</h2>
       <div class="divider reveal" aria-hidden="true"><svg><use href="#lotus"/></svg></div>
       <p class="rsvp__intro reveal" data-i18n="rsvp.intro">Kindly confirm your presence. Tap a number to call.</p>
@@ -808,46 +835,46 @@ html:not(.js) .lang { display: none; }
         <!-- EDIT: phone numbers. Use the international format with no spaces in href, e.g. tel:+919876543210.
              Edit the visible number in the span, and the names in TRANSLATIONS (keys rsvp.c1.name / rsvp.c2.name). -->
         <li class="reveal" style="--d:.05s">
-          <a class="contact" href="tel:+910000000000">
+          <a class="contact" href="tel:+919323084472">
             <span class="contact__icon" aria-hidden="true"><svg><use href="#i-phone"/></svg></span>
             <span class="contact__txt">
               <span class="contact__name" data-i18n="rsvp.c1.name">[Host name 1]</span>
-              <span class="contact__num">+91 00000 00000</span>
+              <span class="contact__num">+91 93230 84472</span>
             </span>
           </a>
         </li>
         <li class="reveal" style="--d:.12s">
-          <a class="contact" href="tel:+910000000000">
+          <a class="contact" href="tel:+919322114223">
             <span class="contact__icon" aria-hidden="true"><svg><use href="#i-phone"/></svg></span>
             <span class="contact__txt">
               <span class="contact__name" data-i18n="rsvp.c2.name">[Host name 2]</span>
-              <span class="contact__num">+91 00000 00000</span>
+              <span class="contact__num">+91 93221 14223</span>
             </span>
           </a>
         </li>
       </ul>
-    </section>
 
-    <!-- 6. FOOTER -->
-    <footer class="screen footer">
-      <div class="screen__mandala" aria-hidden="true"><svg><use href="#mandala"/></svg></div>
-      <div class="divider reveal" aria-hidden="true"><svg><use href="#lotus"/></svg></div>
-      <!-- EDIT: family names -> TRANSLATIONS in the script at the bottom, key footer.love -->
-      <p class="footer__love reveal" data-i18n="footer.love">With love – [Family names]</p>
-      <div class="emblems reveal" aria-hidden="true">
-        <svg class="emblem emblem--kalash"><use href="#kalash"/></svg>
-        <svg class="emblem emblem--swastik"><use href="#swastik"/></svg>
-        <svg class="emblem emblem--kalash"><use href="#kalash"/></svg>
-      </div>
-      <p class="footer__jai reveal" data-i18n="jai">|| Jai Jinendra ||</p>
-    </footer>
+      <!-- Footer -->
+      <footer class="rsvp__footer">
+        <!-- Shankh (conch) in the divider; swap #shankh for #lotus if you prefer -->
+        <div class="divider divider--shankh reveal" aria-hidden="true"><svg><use href="#shankh"/></svg></div>
+        <!-- EDIT: family names -> TRANSLATIONS in the script at the bottom, key footer.love -->
+        <p class="footer__love reveal" data-i18n="footer.love">With love – [Family names]</p>
+        <div class="jai-row jai-row--footer reveal">
+          <svg class="emblem emblem--kalash" aria-hidden="true"><use href="#kalash"/></svg>
+          <p class="jai" data-i18n="jai">|| Jai Jinendra ||</p>
+          <svg class="emblem emblem--kalash" aria-hidden="true"><use href="#kalash"/></svg>
+        </div>
+      </footer>
+    </section>
   </main>
 </div>
 
 <!-- Floating petals and sparkles are added here by the script at the bottom -->
 <div class="fx" id="fx" aria-hidden="true"></div>
 
-<!-- Music button. Off by default; starts only when a guest taps it.
+<!-- Music button. The music starts by itself when the guest taps "Open Invitation" and stops when the
+     browser is minimized or the guest switches to another tab/app. The button mutes / unmutes it.
      EDIT: put your bhakti track at assets/bhakti.mp3 (or change the path below). -->
 <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Play devotional music" data-i18n-attr="aria-label:sound.play">
   <svg class="sound__off" aria-hidden="true"><use href="#i-sound-off"/></svg>
@@ -898,46 +925,45 @@ html:not(.js) .lang { display: none; }
 
       'jai': '|| Jai Jinendra ||',
 
-      'hero.emblems': 'Jain Swastik between two auspicious Kalash',
+      'hero.namah': '|| Shree Adinathay Namah ||',
       'hero.blessing': 'With the blessings of Arihant Prabhu',
       'hero.title': 'Shakrastav Abhishek',
-      'hero.subtitle': 'on the auspicious occasion of the wedding of',
+      'hero.subtitle': 'on the auspicious occasion of the wedding, we invite you to join us for',
+      'hero.subtitle1': 'and seek divine blessings for our new journey together',
       'hero.scroll': 'Scroll down',
 
       // EDIT: names and parents' names (the [square brackets] are placeholders)
       'couple.sr': 'The couple',
       'couple.groom.label': 'The Groom',
       'couple.groom.name': 'Harshil',
-      'couple.groom.parents': 'Son of Mr. [Fathername] & Mrs. [Mothername] [Surname]',
+      'couple.groom.parents': 'Son of Smt. Hemanti Kautik Shah',
       'couple.bride.label': 'The Bride',
       'couple.bride.name': 'Hetvi',
-      'couple.bride.parents': 'Daughter of Mr. [Fathername] & Mrs. [Mothername] [Surname]',
+      'couple.bride.parents': 'Daughter of Smt. Bhavya Nilesh Shah',
 
       'invite.heading': 'An Auspicious Beginning, A Divine Blessing',
       'invite.body': 'As we begin the wedding celebrations, we invite you to join us for the sacred Shakrastav Abhishek, seeking divine grace, purity and blessings for the beautiful journey ahead. Kindly join us for lunch thereafter.',
       'invite.closing': 'We look forward to your gracious presence.',
 
-      // EDIT: dates, times, venue
+      // EDIT: date and time, venue
       'events.title': 'Event Details',
       'events.abhishek.title': 'Shakrastav Abhishek',
       'events.abhishek.date': '21st Feb',
       'events.abhishek.time': '9:00 AM',
-      'events.lunch.title': 'Lunch',
-      'events.lunch.time': '1:00 PM',
-      'events.venue.title': 'Venue',
-      'events.venue.name': '[Venue name]',
+      'events.venue.title': 'Shantinath Banquets',
+      'events.venue.name': 'Rajunagar, Virar',
       'events.venue.directions': 'Get Directions',
       'events.dress.title': 'Dress Code',
       'events.dress.value': 'Pooja clothes',
 
       // EDIT: host names (phone numbers are in the page above)
-      'rsvp.title': 'RSVP / Contact',
-      'rsvp.intro': 'Kindly confirm your presence. Tap a number to call.',
-      'rsvp.c1.name': '[Host name 1]',
-      'rsvp.c2.name': '[Host name 2]',
+      'rsvp.title': 'Contact',
+      // 'rsvp.intro': 'Kindly Tap a number to call.',
+      'rsvp.c1.name': 'Kautik',
+      'rsvp.c2.name': 'Ritesh',
 
       // EDIT: host family names
-      'footer.love': 'With love – [Family names]',
+      'footer.love': 'With love: Shah Family',
 
       'sound.play': 'Play devotional music',
       'sound.mute': 'Mute devotional music'
@@ -954,19 +980,20 @@ html:not(.js) .lang { display: none; }
 
       'jai': '|| જય જિનેન્દ્ર ||',
 
-      'hero.emblems': 'બે મંગલ કળશ વચ્ચે જૈન સ્વસ્તિક',
+      'hero.namah': '|| શ્રી આદિનાથાય નમઃ ||',
       'hero.blessing': 'અરિહંત પ્રભુના આશીર્વાદ સાથે',
       'hero.title': 'શક્રસ્તવ અભિષેક',
-      'hero.subtitle': 'શુભ લગ્ન પ્રસંગે',
+      'hero.subtitle': 'લગ્નના શુભ પ્રસંગે, અમે તમને અમારી સાથે જોડાવા માટે આમંત્રણ આપીએ છીએ',
+      'hero.subtitle1': 'અને અમારી નવી જીવનયાત્રા માટે દિવ્ય આશીર્વાદ મેળવીએ',
       'hero.scroll': 'નીચે જાઓ',
 
       'couple.sr': 'વર અને કન્યા',
       'couple.groom.label': 'વર',
       'couple.groom.name': 'હર્ષિલ',
-      'couple.groom.parents': 'શ્રી [પિતાનું નામ] અને શ્રીમતી [માતાનું નામ] [અટક] ના સુપુત્ર',
+      'couple.groom.parents': 'શ્રીમતી હેમંતી કૌતિક શાહના પુત્ર',
       'couple.bride.label': 'કન્યા',
       'couple.bride.name': 'હેત્વી',
-      'couple.bride.parents': 'શ્રી [પિતાનું નામ] અને શ્રીમતી [માતાનું નામ] [અટક] ની સુપુત્રી',
+      'couple.bride.parents': 'શ્રીમતી ભવ્ય નિલેશ શાહની પુત્રી',
 
       'invite.heading': 'મંગલમય શરૂઆત... પ્રભુના આશીર્વાદ સાથે...',
       'invite.body': 'જીવનની નવી સફરની શરૂઆત કરતાં પહેલાં, પરમાત્માના ચરણોમાં ભક્તિ અને શ્રદ્ધાના પુષ્પો અર્પણ કરવા આયોજિત પવિત્ર શક્રસ્તવ અભિષેકમાં આપ સહપરિવાર ભાવપૂર્વક પધારશો. અભિષેક બાદ ભોજનનો લાભ લેવા પણ અમારી સાથે જોડાશો.',
@@ -976,20 +1003,18 @@ html:not(.js) .lang { display: none; }
       'events.abhishek.title': 'શક્રસ્તવ અભિષેક',
       'events.abhishek.date': '૨૧ ફેબ્રુઆરી',
       'events.abhishek.time': 'સવારે ૯:૦૦ વાગ્યે',
-      'events.lunch.title': 'ભોજન',
-      'events.lunch.time': 'બપોરે ૧:૦૦ વાગ્યે',
-      'events.venue.title': 'સ્થળ',
-      'events.venue.name': '[સ્થળનું નામ]',
+      'events.venue.title': 'શાંતિનાથ બેનક્વેટ્સ',
+      'events.venue.name': 'રાજુનગર, વિરાર',
       'events.venue.directions': 'દિશાઓ જુઓ',
       'events.dress.title': 'વસ્ત્ર પરિધાન',
       'events.dress.value': 'પૂજાના વસ્ત્રો',
 
       'rsvp.title': 'સંપર્ક / ઉપસ્થિતિ',
       'rsvp.intro': 'કૃપા કરીને આપની ઉપસ્થિતિ જણાવશો. કૉલ કરવા નંબર પર ટેપ કરો.',
-      'rsvp.c1.name': '[યજમાનનું નામ ૧]',
-      'rsvp.c2.name': '[યજમાનનું નામ ૨]',
+      'rsvp.c1.name': 'કૌતિક',
+      'rsvp.c2.name': 'રિતેશ',
 
-      'footer.love': 'નિમંત્રક: [FAMILY NAMES IN GUJARATI]',
+      'footer.love': 'નિમંત્રક: શાહ પરિવાર',
 
       'sound.play': 'ભક્તિ સંગીત વગાડો',
       'sound.mute': 'ભક્તિ સંગીત બંધ કરો'
@@ -1120,6 +1145,7 @@ html:not(.js) .lang { display: none; }
     opened = true;
     body.classList.add('is-open');
     cover.classList.add('is-opening');   // CSS slides the two curtains apart
+    startMusic();                        // the tap counts as the interaction browsers need to allow sound
     startReveal();
 
     setTimeout(function () {
@@ -1197,37 +1223,63 @@ html:not(.js) .lang { display: none; }
   }
 
   /* -------------------------------------------------------------------
-     7. MUSIC (off by default; starts only when the guest taps the button)
+     7. MUSIC
+     - Starts by itself when the guest taps "Open Invitation" (that tap is what lets browsers allow sound).
+     - The round button (top-right) mutes / unmutes it.
+     - Stops when the browser is minimized or the guest switches to another tab or app, and
+       carries on when they come back (unless they had muted it).
      EDIT: the audio file path is in the page above (<audio id="bgm"> -> <source src="assets/bhakti.mp3">)
      ------------------------------------------------------------------- */
   var soundBtn = $('#sound');
   var audio = $('#bgm');
-  var playing = false;
+  var playing = false;          // what the button shows (true = music is meant to be on)
+  var resumeWhenVisible = false;
 
   function updateSoundLabel() {
     soundBtn.setAttribute('aria-label', t(playing ? 'sound.mute' : 'sound.play'));
   }
   function setPlaying(state) {
     playing = state;
+    if (!state) resumeWhenVisible = false;
     soundBtn.setAttribute('aria-pressed', state ? 'true' : 'false');
     updateSoundLabel();
   }
 
-  soundBtn.addEventListener('click', function () {
-    if (!playing) {
-      audio.volume = 0.4;
-      var attempt = audio.play();
-      setPlaying(true);
-      if (attempt && attempt.catch) {
-        attempt.catch(function () { setPlaying(false); }); // file missing or blocked
-      }
-    } else {
-      audio.pause();
-      setPlaying(false);
+  function startMusic() {
+    audio.volume = 0.4;
+    var attempt = audio.play();
+    setPlaying(true);
+    if (attempt && attempt.catch) {
+      attempt.catch(function () { setPlaying(false); }); // file missing or blocked by the browser
     }
+  }
+  function stopMusic() {
+    audio.pause();
+    setPlaying(false);
+  }
+
+  soundBtn.addEventListener('click', function () {
+    if (playing) stopMusic(); else startMusic();
   });
   // A failing <source> (wrong path) fires "error" on the <source>; capture it here and reset the button
   audio.addEventListener('error', function () { setPlaying(false); }, true);
+
+  function pauseInBackground() {
+    if (playing && !audio.paused) {
+      audio.pause();
+      resumeWhenVisible = true;
+    }
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      pauseInBackground();
+    } else if (resumeWhenVisible) {
+      resumeWhenVisible = false;
+      var attempt = audio.play();
+      if (attempt && attempt.catch) attempt.catch(function () { setPlaying(false); });
+    }
+  });
+  window.addEventListener('pagehide', pauseInBackground);   // iPhone Safari when the page is put away
 
   /* -------------------------------------------------------------------
      8. TAP-LIFT ON EVENT CARDS (touch screens have no hover)
