@@ -186,17 +186,64 @@ body{padding-block:0;--vh:100vh;--cw:min(100vw - 24px,420px,(var(--vh) - 116px) 
 .col{gap:0}
 .col>.card,.slide{scroll-snap-align:center;scroll-snap-stop:always}
 .col>.card{width:var(--cw);margin:calc((var(--vh) - var(--cw) * 16 / 9) / 2) auto}
-.row{display:block;overflow:visible;padding:0}
-.slide{height:var(--vh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.slide .card{width:var(--cw);flex:none}
-.slide:first-child .card{width:min(var(--cw),(var(--vh) - 190px) * 9 / 16)}
+section:has(#row){height:var(--vh);display:flex;flex-direction:column;justify-content:center;gap:12px;padding-bottom:48px;scroll-snap-align:center;scroll-snap-stop:always}
+body{--fw:min(76vw,380px,(var(--vh) - 270px) * 9 / 16)}
+.row{gap:12px;padding-inline:calc((100% - var(--fw)) / 2)}
+.slide{flex:0 0 var(--fw)}
 .cel-head{margin:0}
-.nav,.tapnote{display:none}
+.nav{margin:0}
+.nav button{width:48px;height:48px;font-size:28px;background:var(--rani);color:#fff6ef}
+.pips i{width:10px;height:10px}.pips i.on{width:28px}
+.tapnote{margin:0;font-size:15px;white-space:nowrap;font-weight:700;font-style:normal;color:var(--ink)}
+.tapnote::before,.tapnote::after{display:inline-block;margin:0 5px;font-size:22px;animation:sl 1.2s ease-in-out infinite alternate}
+.tapnote::before{content:"\2039"}.tapnote::after{content:"\203A";animation-direction:alternate-reverse}
+@keyframes sl{to{transform:translateX(-7px)}}
+.row.nudge .slide{animation:nudge 1.4s ease-in-out 2}
+@keyframes nudge{40%{transform:translateX(-36px)}}
+@media (prefers-reduced-motion:reduce){.tapnote::before,.tapnote::after,.row.nudge .slide{animation:none}}
+
+@media (max-height:740px){
+  section:has(#row) .nav{display:none}
+  section:has(#row){gap:8px;padding-bottom:40px}
+  body{--fw:min(76vw,(var(--vh) - 170px) * 9 / 16)}
+  .cel-head .title{font-size:28px}
+}
+
+/* Readability */
+:root{--ink:#3a0b12;--gold:#6e2f00;--rani:#7a1232}
+body{font-weight:600}
+.abs,.ft{text-shadow:0 0 3px #fdeee6,0 0 8px #fdeee6}
+.name{color:var(--rani);font-weight:700}
+.eyebrow{font-size:15px}.cel-head .title{font-size:34px;color:var(--rani)}
+.ft{width:60%!important}
+.ft .fd{font-size:15cqw;font-weight:700}
+.ft .fm{font-size:4.6cqw;letter-spacing:.1em;margin:2cqw 0 3.6cqw}
+.ft .fi{font-size:4.5cqw;margin-bottom:4cqw}
+.ft .fname{font-size:7cqw;font-weight:700;color:var(--rani);margin-bottom:4cqw;overflow-wrap:anywhere}
+.ft .ftm{font-size:5.4cqw;font-weight:700}
+.ft .floc{font-size:4.3cqw;font-weight:600;margin-top:3.6cqw}
+.ft .btn.sm{font-size:3.8cqw;font-weight:700;padding:2.2cqw 3.6cqw;margin-top:4cqw;background:var(--rani);border-color:var(--rani);color:#fff6ef;text-shadow:none}
+.who{font-size:12.5cqw}
+.sub{font-size:max(14px,3.8cqw)}.datebtn{font-size:5cqw;font-weight:700}
+.where{font-size:max(15px,4.4cqw)}.tiny,.hint{font-size:max(14px,4cqw)}
+.fam{top:17%;padding:0 6%}
+.fam .italic{font-size:4.8cqw;font-weight:600;line-height:1.5}
+.fam>.name{font-size:11.5cqw;margin:2.4cqw 0}
+.fam .bl .name{font-size:5.4cqw}
+.fam .with{font-size:4.2cqw}
+.fam .son{font-size:4.4cqw}
+.fam .orn{margin:4cqw auto}
+.gu-tail{font-size:4.8cqw}
+.datebtn{white-space:nowrap;font-size:4.5cqw;padding-inline:3cqw}
+:root{--pink:#8e1f68}
+.rsvp .ph a{white-space:nowrap}
+.rsvp{right:3%}
+.rsvp{left:14%}.rsvp .italic{font-size:4.4cqw}.rsvp .ph{font-size:4.4cqw;font-weight:700;line-height:1.9}
 .end{scroll-snap-align:end;margin:0;padding:12px 0 72px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+Devanagari:wght@500&family=Noto+Serif+Gujarati:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+Devanagari:wght@500&family=Noto+Serif+Gujarati:wght@500;600;700&display=swap">
 
 <main class="col">
 
@@ -408,7 +455,9 @@ fadeWords(document.getElementById('shloka'),
     row.appendChild(s);
     pips.appendChild(document.createElement('i'));
   });
-  row.firstElementChild.prepend(document.querySelector('.cel-head'));
+  new IntersectionObserver(function(en, ob){
+    if(en[0].isIntersecting){ row.classList.add('nudge'); ob.disconnect(); }
+  }, {threshold:.6}).observe(row);
   var slides = row.querySelectorAll('.slide'), pipEls = pips.children, cur = 0;
   function mark(){
     var best = 0, bd = 1e9, mid = row.scrollLeft + row.clientWidth / 2;
