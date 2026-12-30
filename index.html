@@ -177,6 +177,22 @@ html[lang="gu"] .title,html[lang="gu"] .name,html[lang="gu"] .and{font-family:va
 @media (prefers-reduced-motion:reduce){
   .js .w{transition:none}.more{transition:none}.hint::before{animation:none}
 }
+/* Full-screen pages with snap scrolling */
+.gu-tail{display:none}
+html[lang="gu"] .gu-tail{display:block;margin-top:2cqw}
+html{scroll-snap-type:y mandatory}
+body{padding-block:0;--vh:100vh;--cw:min(100vw - 24px,420px,(var(--vh) - 116px) * 9 / 16)}
+@supports (height:100svh){body{--vh:100svh}}
+.col{gap:0}
+.col>.card,.slide{scroll-snap-align:center;scroll-snap-stop:always}
+.col>.card{width:var(--cw);margin:calc((var(--vh) - var(--cw) * 16 / 9) / 2) auto}
+.row{display:block;overflow:visible;padding:0}
+.slide{height:var(--vh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.slide .card{width:var(--cw);flex:none}
+.slide:first-child .card{width:min(var(--cw),(var(--vh) - 190px) * 9 / 16)}
+.cel-head{margin:0}
+.nav,.tapnote{display:none}
+.end{scroll-snap-align:end;margin:0;padding:12px 0 72px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -227,6 +243,7 @@ html[lang="gu"] .title,html[lang="gu"] .name,html[lang="gu"] .and{font-family:va
       <div class="with">WITH</div>
       <h2 class="name">Hetvi</h2>
       <p class="italic son">D/o Smt. Bhavya Nilesh Shah</p>
+      <p class="italic gu-tail" lang="gu">ના લગ્ન પ્રસંગે આપની સ્નેહભરી ઉપસ્થિતિની વિનંતી કરે છે</p>
     </div>
   </section>
 
@@ -237,7 +254,7 @@ html[lang="gu"] .title,html[lang="gu"] .name,html[lang="gu"] .and{font-family:va
       <h2 class="title">The Celebrations</h2>
     </div>
     <div class="celw">
-      <div class="row" id="row" tabindex="0" aria-label="Celebrations. Swipe sideways."></div>
+      <div class="row" id="row" tabindex="0" aria-label="The celebrations"></div>
       <div class="nav">
         <button type="button" id="prev" aria-label="Previous function">&#8249;</button>
         <div class="pips" id="pips"></div>
@@ -391,6 +408,7 @@ fadeWords(document.getElementById('shloka'),
     row.appendChild(s);
     pips.appendChild(document.createElement('i'));
   });
+  row.firstElementChild.prepend(document.querySelector('.cel-head'));
   var slides = row.querySelectorAll('.slide'), pipEls = pips.children, cur = 0;
   function mark(){
     var best = 0, bd = 1e9, mid = row.scrollLeft + row.clientWidth / 2;
@@ -482,7 +500,7 @@ fadeWords(document.getElementById('shloka'),
     'Shri Rameshchandra Shah':'શ્રી રમેશચંદ્ર શાહ','AND':'અને','Smt. Saroj Rameshchandra Shah':'શ્રીમતી સરોજ રમેશચંદ્ર શાહ',
     'Shri Nilesh Rameshchandra Shah and Smt. Bhavya Nilesh Shah request your gracious presence at the wedding of their daughter':'શ્રી નિલેશ રમેશચંદ્ર શાહ અને શ્રીમતી ભાવ્યા નિલેશ શાહ તેમની પુત્રીના લગ્ન પ્રસંગે આપની સ્નેહભરી ઉપસ્થિતિની વિનંતી કરે છે',
     'Hetvi':'હેત્વી','WITH':'સંગ','Lt. Sudhaben Bhalchandra Shah':'સ્વ. સુધાબેન ભાલચંદ્ર શાહ','Smt. Hemanti Kautik Shah':'શ્રીમતી હેમંતી કૌતિક શાહ',
-    'request your gracious presence at the wedding of their son':'તેમના પુત્રના લગ્ન પ્રસંગે આપની સ્નેહભરી ઉપસ્થિતિની વિનંતી કરે છે',
+    'request your gracious presence at the wedding of their son':'તેમના પુત્ર',
     'D/o Smt. Bhavya Nilesh Shah':'શ્રીમતી ભાવ્યા નિલેશ શાહની પુત્રી',
     '- 11:15 am':'- સવારે ૧૧:૧૫ વાગ્યે','- 12:15 pm':'- બપોરે ૧૨:૧૫ વાગ્યે','- 4:00 pm':'- સાંજે ૪:૦૦ વાગ્યે','Harshil':'હર્ષિલ',
     'S/o Shri Kautik Balachandran Shah':'શ્રી કૌતિક બાલચંદ્રન શાહના પુત્ર','and Smt. Hemanti Kautik Shah':'અને શ્રીમતી હેમંતી કૌતિક શાહ',
