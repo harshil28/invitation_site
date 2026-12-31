@@ -377,20 +377,20 @@ var CONFIG = {
 var FUNCS = [
   {key:'sangeet', cx:67, top:16.5, w:50, nf:'5.6cqw', day:'21st', sub:'Feb 2027, Sunday',
    desc:'Join us as we seek Lord Ganesha\'s blessings to begin our celebrations', name:'Ganesh Pooja',
-   times:[['', '6:00 am']],
-   loc:'at Shantinath AC Banquets &amp; Lawn,<br>Tirupati Nagar, Virar West', map:true},
+   times:[['', '6:30 am']],
+   loc:'at Shantinath Banquets,<br>Tirupati Nagar, Virar West', map:true},
   {key:'poojan', cx:30, top:7, w:52, nf:'5.6cqw', day:'21st', sub:'Feb 2027, Sunday',
    desc:'Join us for the sacred abhishek of the Lord, offered with the Shakrastav', name:'Shakrastav<br>Abhishek',
    times:[['', '9:00 am onwards']],
-   loc:'at Shantinath AC Banquets &amp; Lawn,<br>Tirupati Nagar, Virar West', map:true},
+   loc:'at Shantinath Banquets,<br>Tirupati Nagar, Virar West', map:true},
   {key:'sangeet', cx:67, top:16.5, w:50, nf:'5.6cqw', day:'21st', sub:'Feb 2027, Sunday',
    desc:'Join us as the maternal family showers the couple with love, gifts and blessings', name:'Mameru',
    by:'<p class="by lang-en"><b>Invited by:</b><br>With the blessings of Madhuben Chandrakant Shah,<br>Hiren, Pratiksha, Peehu &amp; Naksh</p><p class="by lang-gu" lang="gu"><b>નિમંત્રક:</b><br>મધુબેન ચંદ્રકાંત શાહ ના આશીર્વાદથી<br>હિરેન, પ્રતિક્ષા, પીહૂ અને નક્ષ</p>',
-   times:[['', '1:00 pm']],
-   loc:'at Shantinath AC Banquets &amp; Lawn,<br>Tirupati Nagar, Virar West', map:true},
+   times:[['', '12:30 pm']],
+   loc:'at Shantinath Banquets,<br>Tirupati Nagar, Virar West', map:true},
   {key:'vivah', cx:66, top:11, w:56, nf:'5.6cqw', nw:true, day:'22nd', sub:'Feb 2027, Monday',
-   desc:'Join us as the varmala and hastmelap mark the beginning of a beautiful journey together', name:'Shubh Vivah',
-   times:[['Varmala','11:15 am'],['Hastmelap','12:15 pm'],['Vidai','4:00 pm']],
+  desc:'Join us as the jaan prashtan and hastmelap mark the beginning of a beautiful journey together', name:'Shubh Vivah',
+   times:[['Jaan Prashtan','6:00 am'],['Hastmelap','12:39 pm'],['Vidai','4:00 pm']],
    loc:'at Earth Terrace,<br>Jawahar Nagar, Goregaon West,<br>Mumbai',
    /* TODO: replace with the final Earth Terrace map link */
    map:'https://maps.app.goo.gl/dcC6FwqYeGfvzp7J8'}
@@ -431,7 +431,7 @@ fadeWords(document.getElementById('shloka'),
     + '&dates=' + CONFIG.calStart + '/' + CONFIG.calEnd
     + '&ctz=Asia/Kolkata'
     + '&location=' + enc(CONFIG.calPlace)
-    + '&details=' + enc('Wedding of Harshil & Hetvi. Varmala 11:15 am, Hastmelap 12:15 pm, Vidai 4:00 pm.');
+    + '&details=' + enc('Wedding of Harshil & Hetvi. Jaan Prashtan 6:00 am, Hastmelap 12:39 pm, Vidai 4:00 pm.');
   datebtn.addEventListener('click', function(e){ e.stopPropagation(); });
 
   function petals(){
@@ -577,9 +577,9 @@ fadeWords(document.getElementById('shloka'),
     'Hetvi':'હેત્વી','WITH':'સંગ','Lt. Sudhaben Bhalchandra Shah':'સ્વ. સુધાબેન ભાલચંદ્ર શાહ','Smt. Hemanti Kautik Shah':'શ્રીમતી હેમંતી કૌતિક શાહ',
     'request your gracious presence at the wedding of their son':'તેમના પુત્ર',
     'D/o Smt. Bhavya Nilesh Shah':'(શ્રીમતી ભવ્યા નિલેશ શાહની પુત્રી)',
-    '- 11:15 am':'- સવારે ૧૧:૧૫ વાગ્યે','- 12:15 pm':'- બપોરે ૧૨:૧૫ વાગ્યે','- 4:00 pm':'- સાંજે ૪:૦૦ વાગ્યે','Harshil':'હર્ષિલ',
-    'S/o Shri Kautik Balachandran Shah':'શ્રી કૌતિક બાલચંદ્રન શાહના પુત્ર','and Smt. Hemanti Kautik Shah':'અને શ્રીમતી હેમંતી કૌતિક શાહ',
-    'Join us for':'આપને આમંત્રણ છે','The Celebrations':'ઉત્સવો','Celebrations. Swipe sideways.':'ઉત્સવો. બાજુમાં સ્વાઇપ કરો.',
+    '- 6:00 am':'- સવારે ૬ વાગ્યે','- 12:39 pm':'- બપોરે ૧૨:૩૯ વાગ્યે','- 4:00 pm':'- સાંજે ૪:૦૦ વાગ્યે','Harshil':'હર્ષિલ',
+    'S/o Shri Kautik Balachandran Shah':'શ્રી કૌતિક બાલચંદ્રન શાહના પુત્ર','and Smt. Hemanti Kautik Shah':'અને શઌમતી હેમંતી કౌતిక శాహ',
+    'Join us for':'આપને આમંત્રણ છე',
     'Previous function':'પાછળનો પ્રસંગ','Next function':'આગળનો પ્રસંગ','Swipe sideways · tap a card to open it':'બાજુમાં સ્વાઇપ કરો · કાર્ડ ખોલવા માટે ટૅપ કરો',
     'For Hetvi & Harshil':'હેત્વી અને હર્ષિલ માટે','Send your wishes':'શુભેચ્છા પાઠવો','Your name':'તમારું નામ',
     'Message for the couple':'યુગલ માટે સંદેશ','Write a message for the couple':'યુગલ માટે સંદેશ લખો',
@@ -599,14 +599,14 @@ fadeWords(document.getElementById('shloka'),
     'Close':'બંધ કરો','Celebration card':'ઉજવણીનું કાર્ડ','Blessings and the families':'આશીર્વાદ અને પરિવારો','The celebrations':'ઉજવણીઓ','The venues':'સ્થળો',
     'Play music':'સંગીત વગાડો','Pause music':'સંગીત થોભાવો','Switch to Gujarati':'ગુજરાતીમાં બદલો','Switch to English':'અંગ્રેજીમાં બદલો',
     '21st':'૨૧મી','22nd':'૨૨મી','Feb 2027, Sunday':'ફેબ્રુઆરી ૨૦૨૭, રવિવાર','Feb 2027, Monday':'ફેબ્રુઆરી ૨૦૨૭, સોમવાર',
-    'Join us as the varmala and hastmelap mark the beginning of a beautiful journey together':'વરમાળા અને હસ્તમેળાપ સાથે શરૂ થતી સુંદર સહયાત્રાના સાક્ષી બનવા પધારો',
-    'Poojan':'પૂજન','Shakrastav':'શક્રસ્તવ','Abhishek':'અભિષેક','Mameru':'મામેરું','6:00 am':'સવારે ૬:૦૦ વાગ્યે','1:00 pm':'બપોરે ૧:૦૦ વાગ્યે',
+    'Join us as the jaan prashtan and hastmelap mark the beginning of a beautiful journey together':'જાન પ્રસ્થાન અને હસ્તમેળાપ સાથે શરૂ થતી સુંદર સહયાત્રાના સાક્ષી બનવા પધારો',
+    'Poojan':'પૂજન','Shakrastav':'શક્રસ્તવ','Abhishek':'અભિષેક','Mameru':'મામેરું','6:30 am':'સવારે ૬:૩૦ વાગ્યે','12:30 pm':'બપોરે ૧૨:૩૦ વાગ્યે',
     "Join us as we seek Lord Ganesha's blessings to begin our celebrations":'ઉત્સવના આરંભે શ્રી ગણેશના આશીર્વાદ લેવા પધારો',
     "Join us for the sacred abhishek of the Lord, offered with the Shakrastav":'ઇન્દ્ર દ્વારા કરાયેલી સ્તુતિ શક્રસ્તવ સાથે પ્રભુના પવિત્ર અભિષેકમાં પધારો',
     'Join us as the maternal family showers the couple with love, gifts and blessings':'મોસાળ પક્ષના પ્રેમ, ભેટ અને આશીર્વાદના પ્રસંગે પધારો','Ganesh Pooja,':'ગણેશ પૂજા,','Mameru &':'મામેરું અને','Sangeet':'સંગીત','Shubh Vivah':'શુભ વિવાહ',
     '9:00 am onwards':'સવારે ૯:૦૦ વાગ્યાથી','Ganesh Pooja':'ગણેશ પૂજા','starts at 3:00 pm':'બપોરે ૩:૦૦ વાગ્યે શરૂ',
-    'followed by':'ત્યારબાદ','Mameru and Sangeet':'મામેરું અને સંગીત','Varmala':'વરમાળા','Hastmelap':'હસ્તમેળાપ','Vidai':'વિદાય',
-    '11:15 am':'સવારે ૧૧:૧૫ વાગ્યે','12:15 pm':'બપોરે ૧૨:૧૫ વાગ્યે','4:00 pm':'સાંજે ૪:૦૦ વાગ્યે',
+    'followed by':'ત્યારબાદ','Mameru and Sangeet':'મામેરું અને સંગીત','Jaan Prashtan':'જાન પ્રસ્તાન','Hastmelap':'હસ્તમેળાપ','Vidai':'વિદાય',
+    '6:30 am':'સવારે ૬:૩૦ વાગ્યે','12:39 pm':'બપોરે ૧૨:૩૯ વાગ્યે','4:00 pm':'સાંજે ૪:૦૦ વાગ્યે',
     'at Shantinath Banquets,':'શાંતિનાથ બેન્ક્વેટ્સ ખાતે,','at Arya Samaj Marriage Hall,':'આર્ય સમાજ મૅરેજ હૉલ ખાતે,',
     'at Earth Terrace,':'અર્થ ટેરેસ ખાતે,','Mumbai':'મુંબઈ'
   };
