@@ -393,7 +393,7 @@ var FUNCS = [
    times:[['Varmala','11:15 am'],['Hastmelap','12:15 pm'],['Vidai','4:00 pm']],
    loc:'at Earth Terrace,<br>Jawahar Nagar, Goregaon West,<br>Mumbai',
    /* TODO: replace with the final Earth Terrace map link */
-   map:'https://www.google.com/maps/search/?api=1&query=Earth+Terrace+Jawahar+Nagar+Goregaon+West+Mumbai'}
+   map:'https://maps.app.goo.gl/dcC6FwqYeGfvzp7J8'}
 ];
 
 /* Words that fade in one by one */
@@ -466,7 +466,7 @@ fadeWords(document.getElementById('shloka'),
 /* Celebrations */
 (function(){
   var row = document.getElementById('row'), pips = document.getElementById('pips');
-  var MAPBTN = '<a class="btn sm" href="https://maps.app.goo.gl/iJ184kGJRFJU1bb49?g_st=aw" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.2A6 6 0 0 1 18 10.8C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>Open in Google Maps</a>';
+  var MAPBTN = '<a class="btn sm" href="https://maps.app.goo.gl/pjMERaNnQuXnF6wq8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.2A6 6 0 0 1 18 10.8C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>Open in Google Maps</a>';
   function cardHTML(f){
     var t = f.times.map(function(x){ return '<p class="ftm">' + (x[0] ? '<span>' + x[0] + '</span> - ' : '') + x[1] + '</p>'; }).join('');
     return '<div class="card c-' + f.key + '" style="--nf:' + f.nf + '">'
@@ -591,7 +591,7 @@ fadeWords(document.getElementById('shloka'),
     'We look forward to celebrating this joyous occasion with you':'આ આનંદના પ્રસંગની આપની સાથે ઉજવણી કરવા આતુર છીએ',
     'RSVP':'જવાબ આપશો','Kautik:':'કૌતિક:','Ritesh:':'રિતેશ:',
     'The Venues':'સ્થળો','Poojan · 21st Feb':'પૂજન · ૨૧ ફેબ્રુઆરી',
-    'Shantinath AC Banquets & Lawn,':'શાંતિનાથ એસી બેન્ક્વેટ્સ અને લૉન,','Tirupati Nagar, Virar West':'તિરુપતિ નગર, વિરાર પશ્ચિમ',
+    'Shantinath Banquets,':'શાંતિનાથ બેન્ક્વેટ્સ,','Tirupati Nagar, Virar West':'તિરુપતિ નગર, વિરાર પશ્ચિમ',
     'Pooja, Mameru & Sangeet · 21st Feb':'પૂજા, મામેરું અને સંગીત · ૨૧ ફેબ્રુઆરી',
     'Arya Samaj Marriage Hall,':'આર્ય સમાજ મૅરેજ હૉલ,','Jawahar Nagar, Goregaon West':'જવાહર નગર, ગોરેગાંવ પશ્ચિમ','Jawahar Nagar, Goregaon West,':'જવાહર નગર, ગોરેગાંવ પશ્ચિમ,',
     'Wedding Day · 22nd Feb':'લગ્ન દિવસ · ૨૨ ફેબ્રુઆરી','Earth Terrace,':'અર્થ ટેરેસ,',
@@ -607,7 +607,7 @@ fadeWords(document.getElementById('shloka'),
     '9:00 am onwards':'સવારે ૯:૦૦ વાગ્યાથી','Ganesh Pooja':'ગણેશ પૂજા','starts at 3:00 pm':'બપોરે ૩:૦૦ વાગ્યે શરૂ',
     'followed by':'ત્યારબાદ','Mameru and Sangeet':'મામેરું અને સંગીત','Varmala':'વરમાળા','Hastmelap':'હસ્તમેળાપ','Vidai':'વિદાય',
     '11:15 am':'સવારે ૧૧:૧૫ વાગ્યે','12:15 pm':'બપોરે ૧૨:૧૫ વાગ્યે','4:00 pm':'સાંજે ૪:૦૦ વાગ્યે',
-    'at Shantinath AC Banquets & Lawn,':'શાંતિનાથ એસી બેન્ક્વેટ્સ અને લૉન ખાતે,','at Arya Samaj Marriage Hall,':'આર્ય સમાજ મૅરેજ હૉલ ખાતે,',
+    'at Shantinath Banquets,':'શાંતિનાથ બેન્ક્વેટ્સ ખાતે,','at Arya Samaj Marriage Hall,':'આર્ય સમાજ મૅરેજ હૉલ ખાતે,',
     'at Earth Terrace,':'અર્થ ટેરેસ ખાતે,','Mumbai':'મુંબઈ'
   };
   var languageButton = document.getElementById('language');
